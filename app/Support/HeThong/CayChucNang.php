@@ -187,6 +187,12 @@ final class CayChucNang
                                 'route' => 'daotao.pdt.cong-cu-nhap.nhap-xml-bien-ban',
                                 'active' => ['daotao.pdt.cong-cu-nhap.nhap-xml-bien-ban*'],
                             ],
+                            [
+                                'khoa' => 'lay-thong-tin-hoc-vien',
+                                'title' => 'Lấy thông tin học viên (CCCD)',
+                                'route' => 'daotao.pdt.cong-cu-nhap.lay-thong-tin-hoc-vien',
+                                'active' => ['daotao.pdt.cong-cu-nhap.lay-thong-tin-hoc-vien*'],
+                            ],
                         ],
                     ],
                 ],

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DaoTao\LayThongTinHocVienTuCccdController;
 use App\Http\Controllers\DaoTao\NhapXmlBienBanTongHopController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,5 +22,16 @@ Route::prefix('daotao')->name('daotao.')->group(function () {
         Route::get('/cong-cu-nhap/nhap-xml-bien-ban/{id}/xuat', [NhapXmlBienBanTongHopController::class, 'export'])
             ->whereNumber('id')
             ->name('cong-cu-nhap.nhap-xml-bien-ban.export');
+
+        Route::get('/cong-cu-nhap/lay-thong-tin-hoc-vien', [LayThongTinHocVienTuCccdController::class, 'create'])
+            ->name('cong-cu-nhap.lay-thong-tin-hoc-vien');
+        Route::post('/cong-cu-nhap/lay-thong-tin-hoc-vien', [LayThongTinHocVienTuCccdController::class, 'store'])
+            ->name('cong-cu-nhap.lay-thong-tin-hoc-vien.store');
+        Route::get('/cong-cu-nhap/lay-thong-tin-hoc-vien/xem-truoc', [LayThongTinHocVienTuCccdController::class, 'preview'])
+            ->name('cong-cu-nhap.lay-thong-tin-hoc-vien.preview');
+        Route::get('/cong-cu-nhap/lay-thong-tin-hoc-vien/xuat', [LayThongTinHocVienTuCccdController::class, 'export'])
+            ->name('cong-cu-nhap.lay-thong-tin-hoc-vien.export');
+        Route::get('/cong-cu-nhap/lay-thong-tin-hoc-vien/huy', [LayThongTinHocVienTuCccdController::class, 'cancel'])
+            ->name('cong-cu-nhap.lay-thong-tin-hoc-vien.cancel');
     });
 });
