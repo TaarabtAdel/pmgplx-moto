@@ -15,7 +15,7 @@
 
             <div class="alert alert-info mb-3">
                 Upload Excel danh sách ĐK thi lại (vd. <strong>ĐK THI LẠI A1K71.xlsx</strong>).
-                Hệ thống đọc cột <strong>SỐ CCCD</strong>, đối chiếu <code>NguoiLX.SoCMT</code> (PMGPLX-MOTO)
+                Hệ thống đọc cột <strong>SỐ CCCD</strong>, đối chiếu <code>NguoiLX.SoCMT</code> trên <strong>PMGPLX-MOTO bản cũ</strong>
                 để lấy <strong>Mã ĐK</strong>, <strong>Mã khoá</strong>, thêm cột <strong>Tên khoá học</strong>,
                 rồi xuất lại file Excel đủ cột.
                 <div class="small mt-2 mb-0">

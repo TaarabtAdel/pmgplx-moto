@@ -2,7 +2,7 @@
 
 namespace App\Support\DaoTao;
 
-use App\Models\PMGPLXMOTO\NguoiLX;
+use App\Models\PMGPLXMOTOOLD\NguoiLX;
 use Illuminate\Support\Collection;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
@@ -15,7 +15,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
- * Đọc Excel ĐK thi lại (CCCD) → tra PMGPLX (SoCMT) lấy MaDK / MaKhoaHoc / TenKH → xuất lại Excel đủ cột.
+ * Đọc Excel ĐK thi lại (CCCD) → tra PMGPLX bản cũ (SoCMT) lấy MaDK / MaKhoaHoc / TenKH → xuất lại Excel đủ cột.
  */
 final class LayThongTinHocVienTuCccdExcel
 {
@@ -115,7 +115,7 @@ final class LayThongTinHocVienTuCccdExcel
                     'ma_kh' => $d['ma_kh_file'],
                     'ten_kh' => '',
                     'tim_thay' => false,
-                    'ghi_chu' => $cccd === '' ? 'Thiếu CCCD' : 'Không tìm thấy CCCD trên PMGPLX',
+                    'ghi_chu' => $cccd === '' ? 'Thiếu CCCD' : 'Không tìm thấy CCCD trên PMGPLX bản cũ',
                 ];
             }
         }
@@ -140,7 +140,7 @@ final class LayThongTinHocVienTuCccdExcel
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('DK thi lai');
 
-        $sheet->setCellValue('A1', 'Danh sách ĐK thi lại — bổ sung Mã ĐK / Khoá / Tên khoá từ PMGPLX');
+        $sheet->setCellValue('A1', 'Danh sách ĐK thi lại — bổ sung Mã ĐK / Khoá / Tên khoá từ PMGPLX bản cũ');
         $sheet->mergeCells('A1:H1');
         $sheet->setCellValue('A2', 'Nguồn: '.($fileNguon !== '' ? $fileNguon.' · ' : '')
             .now()->setTimezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s')
