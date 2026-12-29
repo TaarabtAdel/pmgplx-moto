@@ -188,6 +188,12 @@ final class CayChucNang
                                 'active' => ['daotao.pdt.cong-cu-nhap.nhap-xml-bien-ban*'],
                             ],
                             [
+                                'khoa' => 'cap-nhat-tuyen-sinh',
+                                'title' => 'Cập nhật tuyển sinh theo CCCD',
+                                'route' => 'daotao.pdt.cong-cu-nhap.cap-nhat-tuyen-sinh',
+                                'active' => ['daotao.pdt.cong-cu-nhap.cap-nhat-tuyen-sinh*'],
+                            ],
+                            [
                                 'khoa' => 'lay-thong-tin-hoc-vien',
                                 'title' => 'Lấy thông tin học viên (CCCD)',
                                 'route' => 'daotao.pdt.cong-cu-nhap.lay-thong-tin-hoc-vien',

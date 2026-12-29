@@ -2,10 +2,18 @@
 
 use App\Http\Controllers\DaoTao\LayThongTinHocVienTuCccdController;
 use App\Http\Controllers\DaoTao\NhapXmlBienBanTongHopController;
+use App\Http\Controllers\DaoTao\NhapTuyenSinhController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('daotao')->name('daotao.')->group(function () {
     Route::prefix('phong-dao-tao')->name('pdt.')->group(function () {
+        Route::get('/cong-cu-nhap/cap-nhat-tuyen-sinh', [NhapTuyenSinhController::class, 'index'])
+            ->name('cong-cu-nhap.cap-nhat-tuyen-sinh');
+        Route::post('/cong-cu-nhap/cap-nhat-tuyen-sinh', [NhapTuyenSinhController::class, 'preview'])
+            ->name('cong-cu-nhap.cap-nhat-tuyen-sinh.preview');
+        Route::post('/cong-cu-nhap/cap-nhat-tuyen-sinh/luu', [NhapTuyenSinhController::class, 'store'])
+            ->name('cong-cu-nhap.cap-nhat-tuyen-sinh.store');
+
         Route::get('/cong-cu-nhap/nhap-xml-bien-ban', [NhapXmlBienBanTongHopController::class, 'create'])
             ->name('cong-cu-nhap.nhap-xml-bien-ban');
         Route::post('/cong-cu-nhap/nhap-xml-bien-ban', [NhapXmlBienBanTongHopController::class, 'store'])
