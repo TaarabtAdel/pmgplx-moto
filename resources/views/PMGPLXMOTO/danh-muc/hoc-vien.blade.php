@@ -4,15 +4,17 @@
 
 @section('content')
     <div class="card card-panel">
-        <div class="card-header">Thông tin tìm kiếm học viên</div>
+        <div class="card-header">Thông tin tìm kiếm học viên
+            <a class="float-right" href="{{ route('pmgplxmoto.dm.nguoi-tuyen-sinh.index') }}">Người tuyển sinh</a>
+        </div>
         <div class="card-body">
             <form method="GET" action="{{ route('pmgplxmoto.dm.hoc-vien.index') }}">
                 <div class="form-row align-items-end">
-                    <div class="form-group col-md-3">
+                    <div class="form-group col-md-4">
                         <label>Mã ĐK|Họ tên|CMT|Số hồ sơ</label>
                         <input type="text" class="form-control form-control-sm" name="tu_khoa" value="{{ $filters['tu_khoa'] }}" placeholder="Có dấu hay không đều được">
                     </div>
-                    <div class="form-group col-md-3">
+                    <div class="form-group col-md-4">
                         <label for="filter_ma_kh">Khóa học</label>
                         <select name="ma_kh" id="filter_ma_kh" class="form-control form-control-sm">
                             <option value="">—Tất cả—</option>
@@ -35,9 +37,25 @@
                             <option value="0" @selected($filters['trang_thai'] === '0')>Không hiệu lực</option>
                         </select>
                     </div>
-                    <div class="form-group col-md-2">
-                        <button type="submit" class="btn btn-sm btn-primary btn-block">Tìm kiếm</button>
-                        <a href="{{ route('pmgplxmoto.dm.hoc-vien.index') }}" class="btn btn-sm btn-outline-secondary btn-block mt-1" title="Làm mới">↻</a>
+                </div>
+                <div class="form-row align-items-end">
+                    <div class="form-group col-md-4">
+                        <label for="filter_nts">Người tuyển sinh</label>
+                        <input id="filter_nts" class="form-control form-control-sm" name="nguoi_tuyen_sinh"
+                               value="{{ $filters['nguoi_tuyen_sinh'] }}" maxlength="150" placeholder="Nhập tên có dấu hoặc không dấu">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="filter_thu">Thu tiền</label>
+                        <select id="filter_thu" class="form-control form-control-sm" name="thu_tien">
+                            <option value="">—Tất cả—</option>
+                            @foreach (['da_thu' => 'Đã thu tiền'] + $mucThu as $key => $label)
+                                <option value="{{ $key }}" @selected((string) $filters['thu_tien'] === (string) $key)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group col-md-4 d-flex">
+                        <button type="submit" class="btn btn-sm btn-primary flex-fill">Tìm kiếm</button>
+                        <a href="{{ route('pmgplxmoto.dm.hoc-vien.index') }}" class="btn btn-sm btn-outline-secondary ml-2">Làm mới</a>
                     </div>
                 </div>
             </form>
@@ -116,47 +134,56 @@
             </div>
 
             <div class="table-responsive">
-                <table class="table table-sm table-bordered table-striped table-hover table-data mb-0">
+                <table class="table table-sm table-bordered table-striped table-hover table-data hv-list mb-0">
                     <thead>
                         <tr>
                             <th>STT</th>
-                            <th>Mã ĐK</th>
-                            <th>Họ và tên</th>
-                            <th>Ngày sinh</th>
-                            <th>Giới tính</th>
-                            <th>Số CMT</th>
-                            <th>Ngày cấp</th>
-                            <th>Nơi TT</th>
-                            <th>Mã khóa học</th>
+                            <th>Học viên / SĐT</th>
+                            <th>Mã ĐK / Khóa học</th>
+                            <th>Ngày sinh / GT</th>
+                            <th>Số CMT / Ngày cấp</th>
+                            <th>Nơi thường trú</th>
+                            <th>Người tuyển sinh / Số tiền</th>
                             <th class="text-center">Đã dò</th>
+                            <th class="text-center">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($items as $index => $row)
                             @php
+                                $ts = $tuyenSinh[$row->MaDK] ?? null;
                                 $hoTenHv = $row->HoVaTen ?: trim(($row->HoDemNLX ?? '').' '.($row->TenNLX ?? ''));
                             @endphp
                             <tr>
-                                <td>{{ $items->firstItem() + $index }}</td>
-                                <td>
+                                <td class="text-center">{{ $items->firstItem() + $index }}</td>
+                                <td class="text-nowrap">
+                                    <strong>{{ $hoTenHv }}</strong>
+                                    <span class="hv-detail">{{ $ts->SDT ?? '—' }}</span>
+                                </td>
+                                <td class="text-nowrap">
                                     @include('PMGPLXMOTO.danh-muc._trang-thai-icon', ['active' => (string) $row->TrangThai === '1'])
                                     {{ $row->MaDK }}
+                                    <span class="hv-detail">{{ $row->MaKhoaHoc }}</span>
                                 </td>
-                                <td>{{ $hoTenHv }}</td>
-                                <td>{{ \App\Support\PMGPLX\NgayVn::format($row->NgaySinh, 'yyyymmdd') }}</td>
+                                <td class="text-nowrap">
+                                    {{ \App\Support\PMGPLX\NgayVn::format($row->NgaySinh, 'yyyymmdd') }}
+                                    <span class="hv-detail">{{ match (strtoupper((string) $row->GioiTinh)) {
+                                        '1', 'M' => 'Nam',
+                                        '0', 'F' => 'Nữ',
+                                        default => $row->GioiTinh,
+                                    } }}</span>
+                                </td>
+                                <td class="text-nowrap">
+                                    {{ $row->SoCMT }}
+                                    <span class="hv-detail">{{ \App\Support\PMGPLXMOTO\DoThongTinGiayTo::ngayDatetime($row->NgayCapCMT) }}</span>
+                                </td>
+                                <td class="hv-address">{{ $noiThuongTru[(string) $row->MaDK] ?? '' }}</td>
                                 <td>
-                                    @if ($row->GioiTinh === '1' || strtoupper((string) $row->GioiTinh) === 'M')
-                                        Nam
-                                    @elseif ($row->GioiTinh === '0' || strtoupper((string) $row->GioiTinh) === 'F')
-                                        Nữ
-                                    @else
-                                        {{ $row->GioiTinh }}
-                                    @endif
+                                    <div>{{ $nguoiTuyenSinh[$ts->NguoiTuyenSinhId ?? ''] ?? '—' }}</div>
+                                    <span class="badge {{ ($ts->SoTien ?? 0) ? 'badge-success' : 'badge-light' }}">
+                                        {{ $mucThu[$ts->SoTien ?? 0] }}
+                                    </span>
                                 </td>
-                                <td>{{ $row->SoCMT }}</td>
-                                <td>{{ \App\Support\PMGPLXMOTO\DoThongTinGiayTo::ngayDatetime($row->NgayCapCMT) }}</td>
-                                <td>{{ $noiThuongTru[(string) $row->MaDK] ?? '' }}</td>
-                                <td>{{ $row->MaKhoaHoc }}</td>
                                 <td class="text-center text-nowrap">
                                     @php $doRoi = $daDo[(string) $row->MaDK] ?? null; @endphp
                                     @if ($doRoi)
@@ -179,10 +206,16 @@
                                     <button type="button" class="btn btn-sm btn-outline-primary py-0 btn-do-hv"
                                             data-ma-dk="{{ $row->MaDK }}" data-ten="{{ $hoTenHv }}" title="Dò CCCD / GPLX cho học viên này">Dò</button>
                                 </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-sm btn-outline-primary py-0"
+                                        aria-label="Sửa thông tin {{ $hoTenHv }}" data-toggle="modal" data-target="#tuyenSinh" data-code="{{ $row->MaDK }}"
+                                        data-name="{{ $hoTenHv }}" data-phone="{{ $ts->SDT ?? '' }}"
+                                        data-person="{{ $ts->NguoiTuyenSinhId ?? '' }}" data-amount="{{ $ts->SoTien ?? 0 }}">Sửa</button>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="text-center py-4">Không có dữ liệu</td>
+                                <td colspan="9" class="text-center py-4">Không có dữ liệu</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -245,9 +278,16 @@
             </div>
         </div>
     </div>
+    @include('PMGPLXMOTO.danh-muc.partials.tuyen-sinh')
 @endsection
 
 @push('styles')
+    <style>
+        .hv-list tbody td { vertical-align: middle; }
+        .hv-list .hv-address { min-width: 14rem; white-space: normal; }
+        .hv-list .hv-detail { display: block; font-size: .92em; opacity: .82; }
+        .hv-list tr.selected .btn-outline-primary { color: white; border-color: white; }
+    </style>
     <link rel="stylesheet" href="{{ asset('css/do-thong-tin.css') }}?v={{ filemtime(public_path('css/do-thong-tin.css')) }}">
 @endpush
 

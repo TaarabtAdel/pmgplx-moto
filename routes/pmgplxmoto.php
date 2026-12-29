@@ -11,6 +11,7 @@ use App\Http\Controllers\PMGPLXMOTO\DoThongTinHocVienController;
 use App\Http\Controllers\PMGPLXMOTO\KetQuaDaoTaoBanCuController;
 use App\Http\Controllers\PMGPLXMOTO\NhapHocVienTuFileController;
 use App\Http\Controllers\PMGPLXMOTOOLD\DanhSachHocVienController as MotoOldDanhSachHocVienController;
+use App\Http\Controllers\PMGPLXMOTO\TuyenSinhController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('pmgplxmoto')->name('pmgplxmoto.')->group(function (): void {
@@ -22,6 +23,15 @@ Route::prefix('pmgplxmoto')->name('pmgplxmoto.')->group(function (): void {
         ->name('dm.giao-vien.export');
     Route::post('/danh-muc/giao-vien/gan-xe', [DanhSachGiaoVienController::class, 'ganXe'])
         ->name('dm.giao-vien.gan-xe');
+
+    Route::get('/danh-muc/nguoi-tuyen-sinh', [TuyenSinhController::class, 'index'])
+        ->name('dm.nguoi-tuyen-sinh.index');
+    Route::post('/danh-muc/nguoi-tuyen-sinh/{id?}', [TuyenSinhController::class, 'save'])
+        ->whereNumber('id')->name('dm.nguoi-tuyen-sinh.save');
+    Route::delete('/danh-muc/nguoi-tuyen-sinh/{id}', [TuyenSinhController::class, 'destroy'])
+        ->whereNumber('id')->name('dm.nguoi-tuyen-sinh.destroy');
+    Route::post('/danh-muc/hoc-vien/tuyen-sinh', [TuyenSinhController::class, 'saveHocVien'])
+        ->name('dm.hoc-vien.tuyen-sinh');
 
     Route::get('/danh-muc/hoc-vien', [DanhSachHocVienController::class, 'index'])
         ->name('dm.hoc-vien.index');

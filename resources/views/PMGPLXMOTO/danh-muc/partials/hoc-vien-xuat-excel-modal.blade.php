@@ -16,6 +16,8 @@
                 <input type="hidden" name="ma_kh" value="{{ $filters['ma_kh'] ?? '' }}">
                 <input type="hidden" name="hang_gplx" value="{{ $filters['hang_gplx'] ?? '' }}">
                 <input type="hidden" name="trang_thai" value="{{ $filters['trang_thai'] ?? '' }}">
+                <input type="hidden" name="nguoi_tuyen_sinh" value="{{ $filters['nguoi_tuyen_sinh'] ?? '' }}">
+                <input type="hidden" name="thu_tien" value="{{ $filters['thu_tien'] ?? '' }}">
                 <div class="modal-header py-2">
                     <h5 class="modal-title" id="{{ $modalId }}Label">Xuất Excel — chọn cột</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Đóng"><span aria-hidden="true">&times;</span></button>

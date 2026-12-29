@@ -54,7 +54,12 @@ class DanhSachHocVienController extends Controller
             ->get()
             ->keyBy(fn (HocVienDoThongTin $r) => (string) $r->MaDK);
 
+        $db = DB::connection(\App\Support\ManhlinhMoto::connection());
+
         return view('PMGPLXMOTO.danh-muc.hoc-vien', [
+            'nguoiTuyenSinh' => $db->table('NguoiTuyenSinh')->orderBy('HoTen')->pluck('HoTen', 'Id'),
+            'tuyenSinh' => $db->table('HocVienTuyenSinh')->whereIn('MaDK', $maDks)->get()->keyBy('MaDK'),
+            'mucThu' => TuyenSinhController::MUC_THU,
             'items' => $items,
             'noiThuongTru' => $noiThuongTru,
             'daDo' => $daDo,
@@ -65,6 +70,8 @@ class DanhSachHocVienController extends Controller
                 'ma_kh' => $request->input('ma_kh', ''),
                 'hang_gplx' => $request->input('hang_gplx', ''),
                 'trang_thai' => $request->input('trang_thai', ''),
+                'nguoi_tuyen_sinh' => $request->input('nguoi_tuyen_sinh', ''),
+                'thu_tien' => $request->input('thu_tien', ''),
                 'per_page' => $perPage,
             ],
         ]);
@@ -461,34 +468,9 @@ class DanhSachHocVienController extends Controller
             ]);
         }
 
-        $this->applyListFilters($query, $request);
+        DanhSachHocVienFilter::apply($query, $request);
 
         return $query;
-    }
-
-    private function applyListFilters(Builder $query, Request $request): void
-    {
-        if ($keyword = trim((string) $request->input('tu_khoa'))) {
-            // Không phân biệt hoa thường và dấu: «nguyen van duc» tìm ra «NGUYỄN VĂN ĐỨC» (Latin1_General_CI_AI coi Đ như D).
-            $like = '%'.$keyword.'%';
-            $query->where(function ($q) use ($like) {
-                foreach (['n.MaDK', 'n.HoVaTen', 'n.HoDemNLX', 'n.TenNLX', 'n.SoCMT', 'h.SoHoSo'] as $cot) {
-                    $q->orWhereRaw($cot.' COLLATE Latin1_General_CI_AI LIKE ?', [$like]);
-                }
-            });
-        }
-
-        if ($maKH = trim((string) $request->input('ma_kh'))) {
-            $query->where('h.MaKhoaHoc', $maKH);
-        }
-
-        if ($hang = trim((string) $request->input('hang_gplx'))) {
-            $query->where('h.HangGPLX', 'like', '%'.$hang.'%');
-        }
-
-        if ($request->filled('trang_thai') && $request->input('trang_thai') !== '') {
-            $query->where('n.TrangThai', (string) (int) $request->input('trang_thai'));
-        }
     }
 
     /**
