@@ -44,8 +44,8 @@ class DanhSachHocVienController extends Controller
             ->get(['MaKH', 'TenKH']);
 
         $dvhcMap = DmDvhcTenDayDu::mapForHocVien($items->getCollection());
-        $noiThuongTru = $items->getCollection()->mapWithKeys(fn ($n) => [
-            (string) $n->MaDK => DmDvhcTenDayDu::diaChiTuNguoiLx($n, $dvhcMap)['thuong_tru'],
+        $noiCuTru = $items->getCollection()->mapWithKeys(fn ($n) => [
+            (string) $n->MaDK => DmDvhcTenDayDu::diaChiTuNguoiLx($n, $dvhcMap)['cu_tru'],
         ]);
 
         $maDks = $items->getCollection()->pluck('MaDK')->map(fn ($m) => (string) $m)->all();
@@ -61,7 +61,7 @@ class DanhSachHocVienController extends Controller
             'tuyenSinh' => $db->table('HocVienTuyenSinh')->whereIn('MaDK', $maDks)->get()->keyBy('MaDK'),
             'mucThu' => TuyenSinhController::MUC_THU,
             'items' => $items,
-            'noiThuongTru' => $noiThuongTru,
+            'noiCuTru' => $noiCuTru,
             'daDo' => $daDo,
             'khoaHocs' => $khoaHocs,
             'exportColumns' => DanhSachHocVienExportColumns::forModal(),

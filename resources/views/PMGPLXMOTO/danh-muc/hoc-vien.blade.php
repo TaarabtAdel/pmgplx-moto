@@ -142,7 +142,7 @@
                             <th>Mã ĐK / Khóa học</th>
                             <th>Ngày sinh / GT</th>
                             <th>Số CMT / Ngày cấp</th>
-                            <th>Nơi thường trú</th>
+                            <th>Nơi cư trú</th>
                             <th>Người tuyển sinh / Số tiền</th>
                             <th class="text-center">Đã dò</th>
                             <th class="text-center">Thao tác</th>
@@ -177,7 +177,7 @@
                                     {{ $row->SoCMT }}
                                     <span class="hv-detail">{{ \App\Support\PMGPLXMOTO\DoThongTinGiayTo::ngayDatetime($row->NgayCapCMT) }}</span>
                                 </td>
-                                <td class="hv-address">{{ $noiThuongTru[(string) $row->MaDK] ?? '' }}</td>
+                                <td class="hv-address">{{ $noiCuTru[(string) $row->MaDK] ?? '' }}</td>
                                 <td>
                                     <div>{{ $nguoiTuyenSinh[$ts->NguoiTuyenSinhId ?? ''] ?? '—' }}</div>
                                     <span class="badge {{ ($ts->SoTien ?? 0) ? 'badge-success' : 'badge-light' }}">
